@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dish Travels</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #00c3ff;
+        }
+
+        section {
+            padding: 40px;
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        img {
+            width: 300px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        input, textarea, select {
+            padding: 8px;
+            margin: 8px;
+            width: 250px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('about')">About Us</a>
+    <a href="#" onclick="showPage('contact')">Contact Us</a>
+</nav>
+
+<section id="home" class="active">
+    <h1>Welcome to Travel Explorer</h1>
+    <p>
+        Discover amazing destinations tailored to your preferences. 
+        Explore beaches, temples, and exciting countries to plan your next unforgettable trip.
+    </p>
+
+
+    <h2>🏖 Beach Recommendation – Maldives</h2>
+    <p>The Maldives offers crystal-clear waters, white sandy beaches, and luxury island resorts.</p>
+    <img src="images/maldives1.jpg" alt="Maldives Beach">
+    <img src="images/maldives2.jpg" alt="Maldives Resort">
+
+
+    <h2>🛕 Temple Recommendation – Angkor Wat</h2>
+    <p>Angkor Wat is the largest religious monument in the world, located in Cambodia.</p>
+    <img src="images/angkor1.jpg" alt="Angkor Wat">
+    <img src="images/angkor2.jpg" alt="Angkor Sunrise">
+
+    <h2>🌍 Get Recommendation by Country</h2>
+
+    <select id="country">
+        <option value="">Select a country</option>
+        <option value="Japan">Japan</option>
+        <option value="France">France</option>
+    </select>
+
+    <button onclick="showRecommendation()">Show Recommendation</button>
+
+    <div id="result"></div>
+</section>
+
+<section id="about">
+    <h1>About Us</h1>
+    <p>
+        Our mission is to help travelers discover destinations tailored to their interests.
+        We provide interactive recommendations, engaging content, and multimedia elements
+        to enhance the travel planning experience.
+    </p>
+    <p>
+        This website focuses on user-friendly navigation and personalized suggestions
+        to help you plan memorable trips.
+    </p>
+</section>
+
+<section id="contact">
+    <h1>Contact Us</h1>
+
+    <form onsubmit="return validateForm()">
+        <input type="text" id="name" placeholder="Your Name" required><br>
+        <input type="email" id="email" placeholder="Your Email" required><br>
+        <textarea id="message" placeholder="Your Message" required></textarea><br>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<script>
+    // Navigation Function
+    function showPage(pageId) {
+        let sections = document.querySelectorAll("section");
+        sections.forEach(section => section.classList.remove("active"));
+        document.getElementById(pageId).classList.add("active");
+    }
+
+    // Country Recommendation Function
+    function showRecommendation() {
+        let country = document.getElementById("country").value;
+        let result = document.getElementById("result");
+
+        if (country === "Japan") {
+            result.innerHTML = `
+                <h3>Tokyo & Mount Fuji</h3>
+                <p>Explore the vibrant city of Tokyo and visit the iconic Mount Fuji.</p>
+                <img src="images/tokyo.jpg">
+                <img src="images/fuji.jpg">
+            `;
+        } 
+        else if (country === "France") {
+            result.innerHTML = `
+                <h3>Paris & French Riviera</h3>
+                <p>Discover the romantic city of Paris and relax on the French Riviera.</p>
+                <img src="images/paris.jpg">
+                <img src="images/riviera.jpg">
+            `;
+        } 
+        else {
+            result.innerHTML = "";
+        }
+    }
+
+    // Contact Form
+    function validateForm() {
+        alert("Thank you for contacting us!");
+        return true;
+    }
+</script>
+
+</body>
+</html>

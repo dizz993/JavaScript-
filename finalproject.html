@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+</nav>
+
+<h1>Contact Us</h1>
+
+<form onsubmit="return validateForm()">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Send</button>
+</form>
+
+<script>
+function showRecommendation() {
+    let country = document.getElementById("country").value;
+    let result = document.getElementById("result");
+
+    if (country === "Japan") {
+        result.innerHTML = `
+            <h3>Tokyo & Mount Fuji</h3>
+            <p>Explore the vibrant city of Tokyo and visit the iconic Mount Fuji.</p>
+            <img src="images/tokyo.jpg" width="300">
+            <img src="images/fuji.jpg" width="300">
+        `;
+    } else if (country === "France") {
+        result.innerHTML = `
+            <h3>Paris & French Riviera</h3>
+            <p>Discover the romantic city of Paris and relax on the French Riviera beaches.</p>
+            <img src="images/paris.jpg" width="300">
+            <img src="images/riviera.jpg" width="300">
+        `;
+    } else {
+        result.innerHTML = "";
+    }
+}
+
+function validateForm() {
+    alert("Thank you for contacting us!");
+    return true;
+
+}</script>
+</body>
+</html>
